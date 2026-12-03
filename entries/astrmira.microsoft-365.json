@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.microsoft-365",
+  "displayName": "Microsoft 365",
+  "description": "连接 Outlook 邮箱、主日历或指定 OneDrive 文件夹，在 Varin 中处理邮件、日程和资料。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "邮箱与日历"
+  ],
+  "keywords": [
+    "Outlook",
+    "OneDrive",
+    "Microsoft Graph"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/microsoft-365",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=microsoft-365-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

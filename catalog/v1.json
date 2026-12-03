@@ -1,7 +1,506 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "e9b76b4c61a49dee91f1b4228e127e19700be9163e501f2e9ca247bb9a9697f1",
-  "entries": [],
+  "contentVersion": "354a3d1ad3adb73769a1029d1d0f1996049a62ad6ddad962a84b940e42f9e3c8",
+  "entries": [
+    {
+      "id": "astrmira.caldav",
+      "displayName": "Calendar (CalDAV)",
+      "description": "连接 CalDAV 日历，查找、编辑日程并关注变更。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "邮箱与日历"
+      ],
+      "keywords": [
+        "日程",
+        "Nextcloud"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/caldav",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=caldav-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.dingtalk",
+      "displayName": "DingTalk",
+      "description": "用钉钉应用机器人接收消息和原始附件，在原会话中返回任务结果。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "钉钉",
+        "Stream"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/dingtalk",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=dingtalk-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.discord",
+      "displayName": "Discord",
+      "description": "连接 Discord Bot，在频道和线程中接收消息、处理原始附件并回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Discord",
+        "Gateway"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/discord",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=discord-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.feishu-docs",
+      "displayName": "Feishu & Lark Docs",
+      "description": "读取指定飞书或 Lark 云空间目录中的文档和上传文件。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "任务与资料"
+      ],
+      "keywords": [
+        "飞书文档",
+        "Lark Docs",
+        "云空间"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/feishu-docs",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=feishu-docs-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.feishu",
+      "displayName": "Feishu & Lark",
+      "description": "连接飞书或 Lark 机器人，在会话和线程中接收消息和附件、返回任务结果。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "飞书",
+        "Lark"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/feishu",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=feishu-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.github",
+      "displayName": "GitHub",
+      "description": "关注指定仓库的 Issue、PR 和评论，查看改动并把处理结果写回原讨论。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "开发"
+      ],
+      "keywords": [
+        "仓库",
+        "Issue",
+        "Pull Request"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/github",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=github-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.google-workspace",
+      "displayName": "Google Workspace",
+      "description": "连接指定 Google Drive 目录，关注 Gmail 收件箱和 Google 日历。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "邮箱与日历"
+      ],
+      "keywords": [
+        "Gmail",
+        "Google Calendar",
+        "Google Drive"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/google-workspace",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=google-workspace-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.imessage",
+      "displayName": "iMessage",
+      "description": "通过 Mac 上的 BlueBubbles 连接 iMessage，在原对话传输消息和附件。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Apple",
+        "iMessage",
+        "BlueBubbles"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/imessage",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=imessage-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.mail",
+      "displayName": "Email (IMAP/SMTP)",
+      "description": "使用 IMAP/SMTP 读取邮件、导入附件、创建草稿和回复，支持 iCloud Mail 配置。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "邮箱与日历"
+      ],
+      "keywords": [
+        "邮箱",
+        "IMAP",
+        "SMTP",
+        "iCloud"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/mail",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=mail-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.matrix",
+      "displayName": "Matrix",
+      "description": "接收已加入的未加密 Matrix 房间中的消息和原始文件，在原线程回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Matrix",
+        "Element"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/matrix",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=matrix-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.microsoft-365",
+      "displayName": "Microsoft 365",
+      "description": "连接 Outlook 邮箱、主日历或指定 OneDrive 文件夹，在 Varin 中处理邮件、日程和资料。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "邮箱与日历"
+      ],
+      "keywords": [
+        "Outlook",
+        "OneDrive",
+        "Microsoft Graph"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/microsoft-365",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=microsoft-365-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.notion",
+      "displayName": "Notion",
+      "description": "读取指定 Notion 项目页及子页，将处理结果追加为 Markdown。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "任务与资料"
+      ],
+      "keywords": [
+        "Notion",
+        "知识库",
+        "文档"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/notion",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=notion-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.obsidian",
+      "displayName": "Obsidian",
+      "description": "在 Varin 项目中读写 Obsidian 笔记，并通过链接打开对应库中的笔记。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "任务与资料"
+      ],
+      "keywords": [
+        "Obsidian",
+        "Markdown",
+        "笔记"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/obsidian",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=obsidian-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.qqbot",
+      "displayName": "QQ Bot",
+      "description": "连接 QQ 开放平台机器人，在私聊、群聊或已开通的频道里收发消息。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "QQ",
+        "QQ群",
+        "QQ频道"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/qqbot",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=qqbot-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.signal",
+      "displayName": "Signal",
+      "description": "通过本地 signal-cli 桥接接收 Signal 消息和文件，在同一对话回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Signal",
+        "signal-cli"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/signal",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=signal-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.slack",
+      "displayName": "Slack",
+      "description": "使用 Slack Socket Mode 接收消息和原始文件，在原线程中返回结果。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Slack",
+        "Socket Mode"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/slack",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=slack-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.teams",
+      "displayName": "Microsoft Teams",
+      "description": "连接 Microsoft Teams 机器人并在原会话回复，通过指定 SharePoint 文件夹处理原件。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Teams",
+        "SharePoint"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/teams",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=teams-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.telegram",
+      "displayName": "Telegram",
+      "description": "连接 Telegram Bot，在私聊和群组话题中收发消息、传输原始附件。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "Telegram",
+        "BotFather",
+        "话题"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/telegram",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=telegram-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.todoist",
+      "displayName": "Todoist",
+      "description": "关注指定 Todoist 项目的任务，创建、更新、完成任务并添加评论。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "任务与资料"
+      ],
+      "keywords": [
+        "Todoist",
+        "待办",
+        "项目"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/todoist",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=todoist-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.wechat",
+      "displayName": "WeChat",
+      "description": "扫码连接微信 ClawBot，接收私聊消息和原始文件，在微信允许时回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "微信",
+        "WeChat",
+        "ClawBot"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/wechat",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=wechat-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.wecom",
+      "displayName": "WeCom",
+      "description": "通过企业微信智能机器人长连接接收消息和原始文件，在原会话回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "企业微信",
+        "WeCom"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/wecom",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=wecom-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    },
+    {
+      "id": "astrmira.whatsapp",
+      "displayName": "WhatsApp Business",
+      "description": "连接 WhatsApp Business Cloud API，接收消息和原始媒体，在原对话回复。",
+      "author": "Astrmira",
+      "categories": [
+        "工具服务",
+        "消息与协作"
+      ],
+      "keywords": [
+        "WhatsApp",
+        "Cloud API",
+        "Webhook"
+      ],
+      "icon": "../assets/official-integrations.svg",
+      "repository": "https://github.com/Astrmira/Varin-integrations",
+      "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/whatsapp",
+      "source": {
+        "kind": "github-release",
+        "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=whatsapp-v",
+        "display": "Astrmira/Varin-integrations"
+      }
+    }
+  ],
   "mcp": [
     {
       "id": "github",

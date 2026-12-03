@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.imessage",
+  "displayName": "iMessage",
+  "description": "通过 Mac 上的 BlueBubbles 连接 iMessage，在原对话传输消息和附件。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "消息与协作"
+  ],
+  "keywords": [
+    "Apple",
+    "iMessage",
+    "BlueBubbles"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/imessage",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=imessage-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

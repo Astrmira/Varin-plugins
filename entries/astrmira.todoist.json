@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.todoist",
+  "displayName": "Todoist",
+  "description": "关注指定 Todoist 项目的任务，创建、更新、完成任务并添加评论。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "任务与资料"
+  ],
+  "keywords": [
+    "Todoist",
+    "待办",
+    "项目"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/todoist",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=todoist-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

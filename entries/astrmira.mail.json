@@ -1,0 +1,24 @@
+{
+  "id": "astrmira.mail",
+  "displayName": "Email (IMAP/SMTP)",
+  "description": "使用 IMAP/SMTP 读取邮件、导入附件、创建草稿和回复，支持 iCloud Mail 配置。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "邮箱与日历"
+  ],
+  "keywords": [
+    "邮箱",
+    "IMAP",
+    "SMTP",
+    "iCloud"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/mail",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=mail-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

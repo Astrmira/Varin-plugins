@@ -1,0 +1,22 @@
+{
+  "id": "astrmira.dingtalk",
+  "displayName": "DingTalk",
+  "description": "用钉钉应用机器人接收消息和原始附件，在原会话中返回任务结果。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "消息与协作"
+  ],
+  "keywords": [
+    "钉钉",
+    "Stream"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/dingtalk",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=dingtalk-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.obsidian",
+  "displayName": "Obsidian",
+  "description": "在 Varin 项目中读写 Obsidian 笔记，并通过链接打开对应库中的笔记。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "任务与资料"
+  ],
+  "keywords": [
+    "Obsidian",
+    "Markdown",
+    "笔记"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/obsidian",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=obsidian-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

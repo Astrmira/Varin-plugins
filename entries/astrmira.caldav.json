@@ -1,0 +1,22 @@
+{
+  "id": "astrmira.caldav",
+  "displayName": "Calendar (CalDAV)",
+  "description": "连接 CalDAV 日历，查找、编辑日程并关注变更。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "邮箱与日历"
+  ],
+  "keywords": [
+    "日程",
+    "Nextcloud"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/caldav",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=caldav-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

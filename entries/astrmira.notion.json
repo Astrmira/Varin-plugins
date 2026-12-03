@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.notion",
+  "displayName": "Notion",
+  "description": "读取指定 Notion 项目页及子页，将处理结果追加为 Markdown。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "任务与资料"
+  ],
+  "keywords": [
+    "Notion",
+    "知识库",
+    "文档"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/notion",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=notion-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}
