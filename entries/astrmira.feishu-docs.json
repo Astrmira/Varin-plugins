@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.feishu-docs",
+  "displayName": "Feishu & Lark Docs",
+  "description": "读取指定飞书或 Lark 云空间目录中的文档和上传文件。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "任务与资料"
+  ],
+  "keywords": [
+    "飞书文档",
+    "Lark Docs",
+    "云空间"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/feishu-docs",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=feishu-docs-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

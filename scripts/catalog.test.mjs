@@ -27,7 +27,7 @@ test('listing references cannot smuggle version mirrors, credentials or local pa
     assert.throws(() => validateEntry({ ...listing(), ...patch }));
   }
 });
-test('no fabricated example is published in the initial directory', async () => {
+test('example listings stay outside the published directory', async () => {
   const catalog = await buildCatalog();
-  assert.deepEqual(catalog.entries, []);
+  assert.ok(catalog.entries.every(entry => !entry.id.startsWith('dev.example.')));
 });

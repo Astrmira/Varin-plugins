@@ -55,6 +55,13 @@ try {
     assert.equal(await page.locator('#empty-catalog').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.setViewportSize({ width: 1440, height: 1000 });
+  });
+  await check('a published integration links to its own release series', async () => {
+    await page.goto(`${base}/?source=github-release&q=astrmira.telegram`);
+    await page.getByRole('button', { name: 'Telegram', exact: true }).click();
+    const link = new URL(await page.locator('#detail-install').getAttribute('href'));
+    assert.equal(link.searchParams.get('extensionId'), 'astrmira.telegram');
+    assert.equal(JSON.parse(link.searchParams.get('source')).specifier, 'Astrmira/Varin-integrations#stable?tagPrefix=telegram-v');
     state = 'empty';
   });
   await page.goto(base);

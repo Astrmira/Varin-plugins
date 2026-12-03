@@ -1,0 +1,23 @@
+{
+  "id": "astrmira.google-workspace",
+  "displayName": "Google Workspace",
+  "description": "连接指定 Google Drive 目录，关注 Gmail 收件箱和 Google 日历。",
+  "author": "Astrmira",
+  "categories": [
+    "工具服务",
+    "邮箱与日历"
+  ],
+  "keywords": [
+    "Gmail",
+    "Google Calendar",
+    "Google Drive"
+  ],
+  "icon": "assets/official-integrations.svg",
+  "repository": "https://github.com/Astrmira/Varin-integrations",
+  "homepage": "https://github.com/Astrmira/Varin-integrations/tree/main/plugins/google-workspace",
+  "source": {
+    "kind": "github-release",
+    "specifier": "Astrmira/Varin-integrations#stable?tagPrefix=google-workspace-v",
+    "display": "Astrmira/Varin-integrations"
+  }
+}

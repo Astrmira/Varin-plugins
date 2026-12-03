@@ -13,7 +13,11 @@ async function archive(t, { link = false, missing = false } = {}) {
   await mkdir(join(directory, 'package'));
   await writeFile(join(directory, 'package/varin.extension.json'), JSON.stringify({ schemaVersion: 1, id: 'dev.example.weather', version: '1.0.0', engines: { varin: '^1.0.0' }, entrypoints: { host: { mode: 'brokered', file: 'host.cjs' } } }));
   if (!missing) await writeFile(join(directory, 'package/host.cjs'), 'throw new Error("must not execute");');
-  if (link) await symlink('/tmp', join(directory, 'package/escape'));
+  if (link) {
+    const outside = join(directory, 'outside');
+    await mkdir(outside);
+    await symlink(outside, join(directory, 'package/escape'), process.platform === 'win32' ? 'junction' : 'dir');
+  }
   const file = join(directory, 'release.tgz');
   await createTar({ cwd: directory, file, gzip: true }, ['package']);
   return file;
