@@ -7,11 +7,15 @@ const github = () => validateEntry(structuredClone(EXAMPLE_LISTING));
 const npm = () => validateEntry({ ...EXAMPLE_LISTING, id: 'dev.example.notes', displayName: 'Notes', author: 'Another author', categories: ['Writing'], keywords: ['memo'], source: { kind: 'npm', specifier: '@author/notes@^1.0.0', display: '@author/notes' } });
 const document = entries => ({ schemaVersion: 1, entries });
 
-test('browser consumes the real build schema and keeps an empty directory empty', async () => {
+test('browser consumes the published MCP listings and keeps an empty directory empty', async () => {
   assert.deepEqual(parseCatalog(document([])), []);
   assert.deepEqual(parseCatalog(document([github(), npm()])), [github(), npm()]);
   const published = JSON.parse(await readFile(new URL('../catalog/v1.json', import.meta.url), 'utf8'));
-  assert.deepEqual(parseCatalog(published), []);
+  const entries = parseCatalog(published);
+  const listing = entries.find(entry => entry.source.kind === 'mcp');
+  assert.ok(listing);
+  assert.equal(installUrl(listing), `varin://extensions/install?mcp=${listing.id}`);
+  assert.ok(filterEntries(entries, { source: 'mcp' }).every(entry => entry.source.kind === 'mcp'));
 });
 test('catalog fails closed on malformed shapes, unsafe fields, or duplicate IDs', () => {
   for (const value of [null, {}, document({}), { schemaVersion: 2, entries: [] }, document([null]), document([github(), github()]), document([{ ...github(), keywords: null }]), document([{ ...github(), source: { kind: '__proto__' } }]), document([{ ...github(), repository: 'javascript:alert(1)' }]), document([{ ...github(), icon: '../assets/../../private.svg' }])]) assert.throws(() => parseCatalog(value));

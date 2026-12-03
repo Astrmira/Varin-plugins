@@ -1,5 +1,5 @@
 // Browser-safe helpers. These checks are deliberately not an install/security approval.
-export const SOURCE_LABELS = { 'github-release': 'GitHub Release', npm: 'npm' };
+export const SOURCE_LABELS = { 'github-release': 'GitHub Release', npm: 'npm', mcp: 'MCP' };
 export const EXAMPLE_LISTING = {
   id: 'dev.example.weather', displayName: 'Weather',
   description: 'A short description of what the extension does.', author: 'Example author',
@@ -20,7 +20,7 @@ export function isAssetPath(value, catalog = false) {
     && !path.split('/').some(part => part === '..' || part === '.');
 }
 export function sourceErrors(source) {
-  if (!isObject(source) || !Object.hasOwn(SOURCE_LABELS, source.kind)) return ['source.kind 必须是 github-release 或 npm。'];
+  if (!isObject(source) || !['github-release', 'npm'].includes(source.kind)) return ['source.kind 必须是 github-release 或 npm。'];
   const errors = [];
   if (!hasText(source.specifier)) errors.push('source.specifier 不能为空。');
   if (!hasText(source.display)) errors.push('source.display 不能为空。');
@@ -62,6 +62,19 @@ export function inspectDraft(text) {
     return { value, errors: listingErrors(value) };
   } catch { return { errors: ['JSON 无法解析，请检查引号、逗号与括号。'] }; }
 }
+export function parseMcpListings(value = []) {
+  if (!Array.isArray(value)) throw new Error('MCP 目录必须是数组');
+  const ids = new Set();
+  for (const listing of value) {
+    if (!isObject(listing) || typeof listing.id !== 'string' || !/^[a-z0-9]+(?:[._-][a-z0-9]+)*$/.test(listing.id)
+      || !hasText(listing.name) || !hasText(listing.description?.zh) || !hasText(listing.description?.en)
+      || !isPublicHttps(listing.docs) || !isPublicHttps(listing.url) || !['key', 'oauth', 'client-oauth'].includes(listing.auth?.kind))
+      throw new Error('MCP 条目格式不完整，请由维护者检查后重试');
+    if (ids.has(listing.id)) throw new Error('目录包含重复的 MCP ID');
+    ids.add(listing.id);
+  }
+  return value;
+}
 export function parseCatalog(value) {
   if (!isObject(value) || value.schemaVersion !== 1 || !Array.isArray(value.entries)) throw new Error('不支持的目录格式');
   const ids = new Set();
@@ -72,7 +85,12 @@ export function parseCatalog(value) {
     ids.add(entry.id);
     return { ...entry, keywords: entry.keywords ?? [] };
   });
-  return entries;
+  const mcp = parseMcpListings(value.mcp).map(listing => ({
+    id: listing.id, displayName: listing.name, description: listing.description.zh,
+    author: listing.groupName ?? listing.name, categories: ['MCP'], keywords: [listing.description.en, listing.group ?? ''],
+    homepage: listing.docs, icon: '/mark.svg', source: { kind: 'mcp', display: 'MCP', specifier: listing.url }, plugin: listing.plugin,
+  }));
+  return [...entries, ...mcp];
 }
 export function filterEntries(entries, { query = '', source = '', category = '', sort = 'name' } = {}) {
   const term = query.trim().toLocaleLowerCase();
@@ -82,13 +100,14 @@ export function filterEntries(entries, { query = '', source = '', category = '',
 }
 export function installUrl(entry) {
   const url = new URL('varin://extensions/install');
+  if (entry.source.kind === 'mcp') { url.searchParams.set('mcp', entry.id); return url.href; }
   url.searchParams.set('source', JSON.stringify(entry.source));
   url.searchParams.set('extensionId', entry.id);
   return url.href;
 }
 export function readFilters(search) {
   const params = new URLSearchParams(search);
-  return { query: params.get('q') ?? '', source: ['github-release', 'npm'].includes(params.get('source')) ? params.get('source') : '', category: params.get('category') ?? '', sort: params.get('sort') === 'author' ? 'author' : 'name' };
+  return { query: params.get('q') ?? '', source: Object.hasOwn(SOURCE_LABELS, params.get('source')) ? params.get('source') : '', category: params.get('category') ?? '', sort: params.get('sort') === 'author' ? 'author' : 'name' };
 }
 export function writeFilters(url, filters) {
   const result = new URL(url);

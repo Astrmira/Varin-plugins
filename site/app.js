@@ -37,15 +37,32 @@ function render(){
   $('#empty-catalog').hidden=!loaded||entries.length!==0;$('#no-results').hidden=!loaded||!entries.length||Boolean(filtered.length);
   if(!loaded&&loading)return;
   container.replaceChildren();
+  const paired=new Map();
+  for(const entry of filtered){
+    if(entry.source.kind==='mcp'&&entry.plugin&&filtered.some(plugin=>plugin.id===entry.plugin&&plugin.source.kind!=='mcp')){
+      const group=paired.get(entry.plugin)??[];group.push(entry);paired.set(entry.plugin,group);
+    }
+  }
   for(const [index,entry] of filtered.entries()){
+    if(entry.source.kind==='mcp'&&paired.get(entry.plugin)?.includes(entry))continue;
     const card=element('article','market-card entry');card.style.setProperty('--d',`${Math.min(index,11)*32}ms`);
     const top=element('div','card-top'),icon=element('span','ci');icon.append(makeIcon(entry));top.append(icon,element('span','card-tag',entry.categories[0]||'未分类'));
+    if(entry.source.kind==='mcp'){
+      const title=element('h3','',entry.displayName),bar=element('div','install-bar');
+      const label=element('code','',entry.source.display),launch=element('a','install-btn','在 Varin 中连接');
+      launch.href=installUrl(entry);launch.setAttribute('aria-label',`在 Varin 中连接 ${entry.displayName}`);
+      bar.append(label,launch);card.append(top,title,element('p','pkg-id',entry.id),element('p','desc-body',entry.description),bar);container.append(card);continue;
+    }
     const title=element('h3'),open=element('button','card-open',entry.displayName);open.type='button';open.addEventListener('click',()=>openDetails(entry,open));title.append(open);
     const id=element('p','pkg-id',entry.id);id.title=`${entry.id} · ${entry.author}`;
     const bar=element('div','install-bar'),source=element('code','',`${entry.source.kind==='npm'?'npm':'github'}: ${entry.source.specifier}`);source.title=entry.source.specifier;
     const copy=element('button','install-btn','复制');copy.type='button';copy.setAttribute('aria-label',`复制 ${entry.displayName} 的安装链接`);copy.title='复制安装链接，在自己的 Varin 中继续';
     copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(installUrl(entry));copy.textContent='✓ 已复制';copy.classList.add('is-copied');toast('安装链接已复制，在 Varin 的“插件”中打开。');setTimeout(()=>{copy.textContent='复制';copy.classList.remove('is-copied');},1800);}catch{openDetails(entry,copy);showCopyFallback();}});
-    bar.append(source,copy);card.append(top,title,id,element('p','desc-body',entry.description),bar);container.append(card);
+    bar.append(source,copy);card.append(top,title,id,element('p','desc-body',entry.description),bar);
+    for(const companion of paired.get(entry.id)??[]){
+      const link=element('a','quiet-link',`连接 ${companion.displayName} MCP ↗`);link.href=installUrl(companion);card.append(link);
+    }
+    container.append(card);
   }
 }
 function updateFilters(patch){Object.assign(filters,patch);history.replaceState(null,'',writeFilters(location.href,filters));syncFilterControls();render();}
@@ -86,6 +103,16 @@ function openDetails(entry,trigger){
 function closeDetails(){if(dialog.open)dialog.close();}
 function showCopyFallback(){ $('#copy-fallback-label').hidden=false;$('#copy-fallback').focus();$('#copy-fallback').select();$('#copy-status').textContent='浏览器不允许自动复制。请选择上方链接并手动复制。'; }
 dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');selected=null;if(opener?.isConnected)opener.focus();});
+dialog.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const controls=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]')]
+    .filter(control=>control.tabIndex>=0&&control.getClientRects().length);
+  const first=controls[0],last=controls.at(-1);
+  const boundary=event.shiftKey?first:last;
+  if(!boundary||document.activeElement!==boundary)return;
+  event.preventDefault();
+  (event.shiftKey?last:first).focus();
+});
 let pointerOutside=false;
 const outside=event=>{const bounds=dialog.getBoundingClientRect();return event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom;};
 dialog.addEventListener('pointerdown',event=>{pointerOutside=event.target===dialog&&outside(event);});

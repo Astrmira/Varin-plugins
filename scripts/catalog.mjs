@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, mkdir, writeFile, cp, stat, realpath } from 'node:fs/promises';
 import { resolve, join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseMcpListings } from '../site/marketplace.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const text = (value, label) => {
@@ -54,7 +55,7 @@ export function validateEntry(value) {
     source: { kind: source.kind, specifier, display: text(source.display, 'source.display') } };
 }
 
-export async function buildCatalog(directory = root) {
+export async function buildCatalog(directory = root, mcpSource) {
   const files = (await readdir(join(directory, 'entries'))).filter(file => file.endsWith('.json')).sort();
   const entries = [];
   const ids = new Set();
@@ -75,11 +76,17 @@ export async function buildCatalog(directory = root) {
     entries.push(entry);
   }
   hash.update(JSON.stringify(entries));
-  return { schemaVersion: 1, contentVersion: hash.digest('hex'), entries };
+  // The checked-in public document retains the last published MCP payload across plugin-only builds.
+  const previous = mcpSource ? undefined : await readFile(join(directory, 'catalog', 'v1.json'), 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  const mcp = parseMcpListings(mcpSource ? JSON.parse(await readFile(mcpSource, 'utf8')) : previous ? JSON.parse(previous).mcp : undefined);
+  if (mcp.length) hash.update(JSON.stringify(mcp));
+  return { schemaVersion: 1, contentVersion: hash.digest('hex'), entries, ...(mcp.length ? { mcp } : {}) };
 }
 
-export async function build(directory = root) {
-  const catalog = await buildCatalog(directory);
+export async function build(directory = root, mcpSource) {
+  const catalog = await buildCatalog(directory, mcpSource);
   const json = `${JSON.stringify(catalog, null, 2)}\n`;
   await mkdir(join(directory, 'catalog'), { recursive: true });
   await writeFile(join(directory, 'catalog', 'v1.json'), json);
@@ -95,8 +102,10 @@ export async function build(directory = root) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const command = process.argv[2] ?? 'validate';
-    if (!['validate', 'build'].includes(command)) throw new Error('Usage: node scripts/catalog.mjs validate|build');
-    const catalog = command === 'build' ? await build() : await buildCatalog();
-    console.log(`${command}: ${catalog.entries.length} entries; content ${catalog.contentVersion}`);
+    const [, , , flag, source, ...extra] = process.argv;
+    if (!['validate', 'build'].includes(command) || (flag !== undefined && (flag !== '--mcp' || !source || extra.length)))
+      throw new Error('Usage: node scripts/catalog.mjs validate|build [--mcp path/to/integrations/mcp/catalog.json]');
+    const catalog = command === 'build' ? await build(root, source) : await buildCatalog(root, source);
+    console.log(`${command}: ${catalog.entries.length} plugins, ${catalog.mcp?.length ?? 0} MCPs; content ${catalog.contentVersion}`);
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

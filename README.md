@@ -2,7 +2,9 @@
 
 这里维护 Varin 插件的公开收录资料、静态图标、市场网站和机器可读目录。插件源码和版本发行留在作者仓库。
 
-当前目录为空。示例放在 `examples/`，不是已收录或已验证的真实插件。市场收录不构成代码审计、权限授权或安装白名单。
+市场同时收录插件包和托管 MCP。插件提交发行来源，MCP 由 [Varin-integrations](https://github.com/Astrmira/Varin-integrations) 管理定义。示例放在 `examples/`。
+
+在集成仓库运行 `npm run catalog:mcp -- /path/to/Varin-plugins`，提交生成的 `catalog/v1.json`。普通插件构建会保留其中上次发布的 MCP 条目。网页和 Varin 读取同一份目录，MCP 的连接按钮打开 Varin 的对应市场条目，由当前 Host 完成连接。
 
 ## 本地开发
 

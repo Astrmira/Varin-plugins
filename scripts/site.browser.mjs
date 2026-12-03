@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
-import { resolve, extname } from 'node:path';
+import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { validateEntry } from './catalog.mjs';
 import { EXAMPLE_LISTING } from '../site/marketplace.js';
@@ -13,7 +13,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const path = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
-  if (!path.startsWith(`${root}/`)) { response.writeHead(403).end(); return; }
+  if (!path.startsWith(`${root}${sep}`)) { response.writeHead(403).end(); return; }
   try { const bytes = await readFile(path); response.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream', 'Content-Security-Policy': csp }); response.end(bytes); }
   catch { response.writeHead(404).end(); }
 });
@@ -38,12 +38,25 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 1000
 context.on('page', page => page.on('pageerror', error => pageErrors.push(error.message)));
 let state = 'empty';
 await context.route('**/catalog/v1.json', route => {
+  if (state === 'published') return route.continue();
   if (state === 'error') return route.fulfill({ status: 503, body: 'unavailable' });
   return route.fulfill({ json: state === 'empty' ? { schemaVersion: 1, entries: [] } : state === 'malformed' ? { schemaVersion: 1, entries: [null] } : catalog });
 });
 await context.route('**/assets/dev.example.weather.svg', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#71825e"/></svg>' }));
 try {
   const page = await context.newPage();
+  await check('the published MCP catalog renders in the market and opens the matching Varin listing', async () => {
+    state = 'published';
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${base}/?source=mcp`);
+    const action = page.getByRole('link', { name: '在 Varin 中连接 Context7', exact: true });
+    await action.waitFor();
+    assert.equal(await action.getAttribute('href'), 'varin://extensions/install?mcp=context7');
+    assert.equal(await page.locator('#empty-catalog').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    state = 'empty';
+  });
   await page.goto(base);
   await check('real empty state and zero counts, no fake entries', async () => {
     await page.locator('#empty-catalog').waitFor({ state: 'visible' });
@@ -99,7 +112,7 @@ try {
     for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.querySelector('dialog').contains(document.activeElement)), true); }
     await screenshot(page, 'desktop-detail-test-fixture');
     await page.keyboard.press('Escape'); assert.equal(await opener.evaluate(el => el === document.activeElement), true);
-    assert.equal(await page.locator('body').evaluate(el => el.classList.contains('dialog-open')), false);
+    await page.waitForFunction(() => !document.body.classList.contains('dialog-open'));
     await opener.click(); await page.locator('#close-dialog').click(); await opener.click();
     await page.mouse.click(2, 2); assert.equal(await page.locator('#extension-dialog').isVisible(), false);
     await opener.click(); await page.locator('#close-dialog').click();
@@ -113,7 +126,7 @@ try {
     await page.locator('#inspect-listing').click(); await page.locator('#draft-result.valid').waitFor();
     assert.equal(await page.locator('dialog').isVisible(), false); const draft = JSON.parse(await page.locator('#listing-input').inputValue());
     assert.equal(draft.id, fixture[0].id); assert.equal(draft.icon, 'assets/dev.example.weather.svg');
-    assert.equal(await page.locator('body').evaluate(el => el.classList.contains('dialog-open')), false);
+    await page.waitForFunction(() => !document.body.classList.contains('dialog-open'));
   });
   await check('clipboard success and denied permission have useful distinct results', async () => {
     await page.getByRole('button', { name: '天气工具 · 测试样本', exact: true }).click();
